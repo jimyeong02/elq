@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI 안심가드</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="shield">!</div> AI 안심가드</div>
+    <button class="top-action" id="alertBtn" title="안전 알림">🔔</button>
+  </header>
+
+  <main>
+    <!-- 홈 -->
+    <section id="home" class="screen active">
+      <div class="hero">
+        <span class="mini">🛡️ AI 피싱·스미싱 예방</span>
+        <h1>무엇을<br><strong>분석해드릴까요?</strong></h1>
+        <p class="sub">문자·링크·전화 내용을 입력하면 위험도를 분석하고 대응 방법까지 알려드려요.</p>
+        <div class="scan-grid">
+          <button class="scan-btn" data-type="text"><span class="ico">💬</span><b>문자 분석하기</b></button>
+          <button class="scan-btn" data-type="url"><span class="ico">🔗</span><b>링크 분석하기</b></button>
+          <button class="scan-btn" data-type="voice"><span class="ico">📞</span><b>전화 분석하기</b></button>
+        </div>
+      </div>
+      <div class="recent">
+        <div class="section-head"><h2>최근 분석 기록</h2><button id="viewHistory">전체보기 →</button></div>
+        <div id="homeHistory"></div>
+      </div>
+    </section>
+
+    <!-- 입력 -->
+    <section id="input" class="screen">
+      <button class="back" id="inputBack">← 홈으로</button>
+      <h1 id="inputTitle">문자 분석</h1>
+      <p class="sub" id="inputDesc">의심되는 문자를 붙여넣어 주세요.</p>
+      <div class="input-card" id="textPanel">
+        <label>분석할 내용</label>
+        <textarea id="messageInput" placeholder="예: [택배] 배송 주소가 잘못되었습니다. 아래 링크에서 확인해주세요."></textarea>
+        <div class="input-row">
+          <button class="ghost" id="sampleBtn">예시 입력</button>
+          <button class="ghost" id="pasteBtn">붙여넣기</button>
+        </div>
+        <button class="primary" id="analyzeBtn">AI 분석하기</button>
+      </div>
+      <div class="input-card" id="urlPanel" style="display:none">
+        <label>검사할 URL</label>
+        <input id="urlInput" placeholder="https://example.com" />
+        <button class="primary" id="analyzeUrlBtn">URL 안전성 분석하기</button>
+      </div>
+      <div class="input-card" id="voicePanel" style="display:none">
+        <label>전화 내용 분석</label>
+        <textarea id="voiceInput" placeholder="통화 내용을 직접 입력하거나 음성 입력을 사용하세요."></textarea>
+        <div class="input-row">
+          <button class="ghost" id="speechBtn">🎙️ 음성 입력</button>
+          <button class="ghost" id="voiceSample">예시 입력</button>
+        </div>
+        <button class="primary" id="analyzeVoiceBtn">전화 내용 분석하기</button>
+        <p class="sub" style="margin:10px 0 0;font-size:11px">※ 브라우저가 음성 인식을 지원하는 경우 마이크 입력을 사용할 수 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- 결과 -->
+    <section id="result" class="screen">
+      <button class="back" id="resultBack">← 다시 분석</button>
+      <div id="resultContent"></div>
+    </section>
+
+    <!-- 기록 -->
+    <section id="history" class="screen">
+      <h1>최근 분석 기록</h1>
+      <p class="sub">이 기기에서 분석한 결과를 확인할 수 있어요.</p>
+      <div class="recent">
+        <div class="section-head"><h2>분석 기록</h2><button class="clear" id="clearHistory">전체 삭제</button></div>
+        <div id="fullHistory"></div>
+      </div>
+    </section>
+
+    <!-- 설정 -->
+    <section id="settings" class="screen">
+      <h1>설정</h1>
+      <p class="sub">AI 안심가드 사용 환경을 설정해보세요.</p>
+      <div class="settings-row"><div><b>위험 알림</b><small>고위험 분석 결과를 알림으로 표시</small></div><button class="toggle on" data-toggle><i></i></button></div>
+      <div class="settings-row"><div><b>보호자 안내</b><small>위험 상황에서 보호자에게 알림 보내기</small></div><button class="toggle" data-toggle><i></i></button></div>
+      <div class="settings-row"><div><b>분석 기록 저장</b><small>분석 결과를 이 기기에 저장</small></div><button class="toggle on" data-toggle><i></i></button></div>
+      <div class="hero" style="margin-top:18px"><b>AI 안심가드 MVP</b><p class="sub" style="margin:7px 0 0">문자·URL·전화 내용을 위험도 저/중/고로 분류하고, 의심 이유와 대응 행동을 함께 제공합니다.</p></div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button class="tab active" data-screen="home"><span class="ico">⌂</span>홈</button>
+    <button class="tab" data-screen="history"><span class="ico">◷</span>기록</button>
+    <button class="tab" data-screen="settings"><span class="ico">⚙</span>설정</button>
+  </nav>
+</div>
+<div class="toast" id="toast"></div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
